@@ -1,3 +1,21 @@
 {
-  "events": []
+  "events": [
+    {
+      "published": true,
+      "title": "Rockstok Live",
+      "category": "Live Music",
+      "role": "Sound and Lighting Technician",
+      "description": "Ongoing sound and lighting production for Rockstok's live performances.",
+      "date": "2026-01-01"
+    },
+    {
+      "published": true,
+      "title": "United Against Cancer Gala",
+      "category": "Corporate",
+      "venue": "Sacred Heart College",
+      "role": "Sound & Technical Support",
+      "description": "Sound and technical support for the United Against Cancer Gala.",
+      "date": "2026-08-22"
+    }
+  ]
 }
