@@ -1,0 +1,15 @@
+/* Justin Creative: Decap mounts at #nc-root, not necessarily #cms. */
+:is(#nc-root,#cms), :is(#nc-root,#cms) > div {background:#0e181b!important;color:#eef8fa!important;color-scheme:dark;}
+:is(#nc-root,#cms) :is(div,section,main,aside,header,nav,article,ul,li,form,fieldset,footer), body > [role="dialog"], body > [role="dialog"] :is(div,section,header,footer) {background-color:#18282d!important;color:#eef8fa!important;border-color:#35535a!important;box-shadow:none;}
+:is(#nc-root,#cms) :is(h1,h2,h3,h4,h5,p,label,span,small,strong,legend,a), [role="dialog"] :is(h1,h2,h3,p,label,span,a) {color:#eef8fa!important;}
+:is(#nc-root,#cms) :is(input,textarea,select,[contenteditable="true"],[role="textbox"]), [role="dialog"] :is(input,textarea,select) {background:#102329!important;color:#eef8fa!important;border-color:#35535a!important;}
+:is(#nc-root,#cms) :is(button,[role="button"]), [role="dialog"] button {background:#203b43!important;color:#dcf7fa!important;border-color:#385e68!important;border-radius:7px;}
+:is(#nc-root,#cms) button:hover, [role="dialog"] button:hover {background:#2e5963!important;}
+:is(#nc-root,#cms) :is(button,a,input,textarea,select):focus-visible {outline:2px solid #50d2e5!important;outline-offset:2px;}
+:is(#nc-root,#cms) :is(input,textarea)::placeholder {color:#afc4ca!important;}
+:is(#nc-root,#cms) :is([role="option"],[role="menuitem"]):hover {background:#2e5963!important;}
+:is(#nc-root,#cms) :is([aria-selected="true"],[aria-current="page"]) {background:#254952!important;border-color:#50d2e5!important;}
+:is(#nc-root,#cms) svg {color:inherit;}
+:is(#nc-root,#cms) iframe {background:#fff;}
+/* Keep overlays translucent and preserve images and the website preview. */
+:is(#nc-root,#cms) [class*="Overlay"], body > [class*="Overlay"] {background-color:rgba(5,12,15,.8)!important;}
