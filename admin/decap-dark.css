@@ -1,15 +1,19 @@
-/* Justin Creative: Decap mounts at #nc-root, not necessarily #cms. */
-:is(#nc-root,#cms), :is(#nc-root,#cms) > div {background:#0e181b!important;color:#eef8fa!important;color-scheme:dark;}
-:is(#nc-root,#cms) :is(div,section,main,aside,header,nav,article,ul,li,form,fieldset,footer), body > [role="dialog"], body > [role="dialog"] :is(div,section,header,footer) {background-color:#18282d!important;color:#eef8fa!important;border-color:#35535a!important;box-shadow:none;}
-:is(#nc-root,#cms) :is(h1,h2,h3,h4,h5,p,label,span,small,strong,legend,a), [role="dialog"] :is(h1,h2,h3,p,label,span,a) {color:#eef8fa!important;}
-:is(#nc-root,#cms) :is(input,textarea,select,[contenteditable="true"],[role="textbox"]), [role="dialog"] :is(input,textarea,select) {background:#102329!important;color:#eef8fa!important;border-color:#35535a!important;}
-:is(#nc-root,#cms) :is(button,[role="button"]), [role="dialog"] button {background:#203b43!important;color:#dcf7fa!important;border-color:#385e68!important;border-radius:7px;}
-:is(#nc-root,#cms) button:hover, [role="dialog"] button:hover {background:#2e5963!important;}
-:is(#nc-root,#cms) :is(button,a,input,textarea,select):focus-visible {outline:2px solid #50d2e5!important;outline-offset:2px;}
-:is(#nc-root,#cms) :is(input,textarea)::placeholder {color:#afc4ca!important;}
-:is(#nc-root,#cms) :is([role="option"],[role="menuitem"]):hover {background:#2e5963!important;}
-:is(#nc-root,#cms) :is([aria-selected="true"],[aria-current="page"]) {background:#254952!important;border-color:#50d2e5!important;}
-:is(#nc-root,#cms) svg {color:inherit;}
-:is(#nc-root,#cms) iframe {background:#fff;}
-/* Keep overlays translucent and preserve images and the website preview. */
-:is(#nc-root,#cms) [class*="Overlay"], body > [class*="Overlay"] {background-color:rgba(5,12,15,.8)!important;}
+/* Preserve Decap layout and only change presentation. */
+body{background:#0e181b!important;color:#eef8fa!important;}
+body > .jc-bar{padding:10px clamp(12px,2vw,28px);gap:10px;position:relative;z-index:20;}
+.jc-bar .jc-brand strong{color:#eef8fa!important}.jc-bar .jc-brand small{color:#81d9e7!important}
+.jc-bar .jc-actions{gap:7px}.jc-bar .jc-tab,.jc-bar button{min-height:36px;padding:7px 11px;}
+body.jc-editing > .jc-bar{display:none!important;}
+#nc-root{background:#0e181b!important;color:#eef8fa!important;color-scheme:dark;min-height:0;}
+#nc-root > div{background:#0e181b!important;color:#eef8fa!important;}
+#nc-root :is([class*="AppHeader"],[class*="AppMainContainer"],[class*="CollectionContainer"],[class*="CollectionPage"],[class*="Sidebar"],[class*="EntryListing"],[class*="EditorContainer"],[class*="ControlPane"],[class*="Toolbar"],[class*="MediaLibrary"],[class*="Modal"],[class*="ListCard"],[class*="ObjectWidget"],[class*="WidgetControl"]){background-color:#18282d!important;color:#eef8fa!important;border-color:#35535a!important;}
+#nc-root :is(h1,h2,h3,h4,p,label,legend,small,strong,a){color:#eef8fa!important;}
+#nc-root :is(input,textarea,select,[contenteditable="true"],[role="textbox"]){background:#102329!important;color:#eef8fa!important;border-color:#35535a!important;}
+#nc-root :is(button,[role="button"]){background-color:#203b43!important;color:#eef8fa!important;border-color:#385e68!important;}
+#nc-root button:hover{background-color:#2e5963!important;}
+#nc-root button:disabled{opacity:.55;}
+#nc-root :is(button,a,input,textarea,select):focus-visible{outline:2px solid #50d2e5!important;outline-offset:2px;}
+#nc-root :is(input,textarea)::placeholder{color:#afc4ca!important;}
+#nc-root iframe{background:#18282d!important;}
+#nc-root [role="dialog"]{background:#18282d!important;color:#eef8fa!important;}
+@media(max-width:800px){body > .jc-bar{padding:10px}.jc-bar .jc-actions{width:100%;}}
