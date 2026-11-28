@@ -160,12 +160,40 @@
                       "value": "home"
                     },
                     {
+                      "label": "Events",
+                      "value": "events"
+                    },
+                    {
+                      "label": "Creative Work",
+                      "value": "creative"
+                    },
+                    {
+                      "label": "Photography",
+                      "value": "photography"
+                    },
+                    {
+                      "label": "Videography",
+                      "value": "videography"
+                    },
+                    {
+                      "label": "Graphic Design",
+                      "value": "design"
+                    },
+                    {
+                      "label": "Lighting",
+                      "value": "lighting"
+                    },
+                    {
                       "label": "AV Production",
                       "value": "av"
                     },
                     {
                       "label": "Testimonials",
                       "value": "testimonials"
+                    },
+                    {
+                      "label": "Photo Galleries",
+                      "value": "galleries"
                     }
                   ],
                   "default": [
@@ -365,6 +393,92 @@
                   "label": "Meta description",
                   "name": "description",
                   "widget": "text"
+                }
+              ]
+            },
+            {
+              "label": "Hide homepage sections",
+              "name": "hiddenHomeSections",
+              "widget": "select",
+              "multiple": true,
+              "required": false,
+              "options": [
+                {
+                  "label": "What I make",
+                  "value": "services"
+                },
+                {
+                  "label": "Explore my work",
+                  "value": "portfolio"
+                },
+                {
+                  "label": "Featured events & projects",
+                  "value": "projects"
+                },
+                {
+                  "label": "Client testimonials",
+                  "value": "reviews"
+                },
+                {
+                  "label": "About Justin",
+                  "value": "about"
+                },
+                {
+                  "label": "Final call to action",
+                  "value": "cta"
+                }
+              ]
+            },
+            {
+              "label": "Per-page content limits (0 hides section)",
+              "name": "pageLimits",
+              "widget": "list",
+              "required": false,
+              "summary": "{{fields.page}}",
+              "fields": [
+                {
+                  "label": "Page",
+                  "name": "page",
+                  "widget": "select",
+                  "options": [
+                    "home",
+                    "events",
+                    "creative",
+                    "photography",
+                    "videography",
+                    "design",
+                    "lighting",
+                    "av",
+                    "testimonials",
+                    "galleries"
+                  ]
+                },
+                {
+                  "label": "Max events",
+                  "name": "events",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 0,
+                  "max": 100,
+                  "default": 6
+                },
+                {
+                  "label": "Max galleries",
+                  "name": "galleries",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 0,
+                  "max": 100,
+                  "default": 6
+                },
+                {
+                  "label": "Max testimonials",
+                  "name": "testimonials",
+                  "widget": "number",
+                  "value_type": "int",
+                  "min": 0,
+                  "max": 100,
+                  "default": 3
                 }
               ]
             }

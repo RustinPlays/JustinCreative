@@ -1,2 +1,2 @@
 import {json,catalog,fail} from './gallery/_lib.js';
-export async function onRequestGet({env}){try{const {events}=await catalog(env);return json({events:events.filter(e=>e.published!==false&&(!e.state||e.state==='published')),migrated:events.map(e=>e.legacyKey).filter(Boolean)});}catch(e){return fail(e)}}
+export async function onRequestGet({env}){try{const {events}=await catalog(env);return json({events:events.filter(e=>e.published!==false&&(!e.state||e.state==='published')&&((e.pages||['events']).length||(e.galleryPages||['events','galleries']).length)).map(e=>Array.isArray(e.galleryPages)&&!e.galleryPages.length?{...e,photos:[],cover:''}:e),migrated:events.map(e=>e.legacyKey).filter(Boolean)});}catch(e){return fail(e)}}
