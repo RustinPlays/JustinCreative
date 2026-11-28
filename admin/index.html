@@ -12,7 +12,13 @@
 <script>
 function syncEditorRoute(){document.body.classList.toggle('jc-editing', /\/entries\/|\/new(?:\/|$)/.test(location.hash));}
 window.addEventListener('hashchange',syncEditorRoute);syncEditorRoute();
-if(window.CMS){CMS.registerPreviewStyle('/admin/decap-preview.css?v=4');}
+if(window.CMS){CMS.registerPreviewStyle('/admin/decap-preview.css?v=5');
+CMS.registerPreviewTemplate('testimonials', function(props){
+ const h=window.h || (window.React && window.React.createElement);
+ const data=props.entry.getIn(['data','testimonials']);
+ const items=data && typeof data.toJS==='function'?data.toJS():Array.isArray(data)?data:[];
+ return h('section',{className:'jc-review-preview'},h('h1',null,'Client testimonials'),h('p',{className:'jc-review-count'},items.length+' testimonials'), ...items.map((item,i)=>h('article',{className:'jc-review-card',key:i},h('header',{className:'jc-review-header'},h('div',null,h('h2',null,item.name||'Unnamed testimonial'),item.role?h('p',{className:'jc-review-role'},item.role):null),h('span',{className:'jc-review-status'+(item.published===false?' is-hidden':'')},item.published===false?'Hidden':'Published')),h('blockquote',null,item.quote||'Enter a testimonial…'))));
+});}
 </script>
 <script src="/admin/decap-theme.js?v=4" defer></script>
 </body></html>
