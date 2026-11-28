@@ -17,3 +17,21 @@ body.jc-editing > .jc-bar{display:none!important;}
 #nc-root iframe{background:#18282d!important;}
 #nc-root [role="dialog"]{background:#18282d!important;color:#eef8fa!important;}
 @media(max-width:800px){body > .jc-bar{padding:10px}.jc-bar .jc-actions{width:100%;}}
+
+/* V3: include React portals outside the CMS root, without changing geometry. */
+body :is([role="dialog"],[aria-modal="true"]){background-color:#18282d!important;color:#eef8fa!important;border-color:#35535a!important;color-scheme:dark;}
+body :is([role="dialog"],[aria-modal="true"]) :is(input,textarea,select){background:#102329!important;color:#eef8fa!important;border-color:#35535a!important;}
+body [data-jc-surface="light"]{background-color:#20343a!important;color:#eef8fa!important;border-color:#47636a!important;}
+body [data-jc-ink="dark"]{color:#e8f5f7!important;}
+body [data-jc-ink="green"]{color:#83e0ab!important;}
+body [data-jc-ink="red"]{color:#ff9c9c!important;}
+body [data-jc-border="light"]{border-color:#47636a!important;}
+body [data-jc-action="primary"]:not(:disabled){background-color:#50d2e5!important;color:#082026!important;border-color:#50d2e5!important;}
+body [data-jc-action="primary"]:not(:disabled) *{color:#082026!important;}
+body [data-jc-action="primary"]:not(:disabled):hover{background-color:#85e5f0!important;}
+body [data-jc-action="close"]{background-color:#29454e!important;color:#eef8fa!important;}
+body [data-jc-action="close"] svg{color:#eef8fa!important;}
+body [data-jc-action="close"] svg [fill]:not([fill="none"]){fill:currentColor!important;}
+body [data-jc-action="close"] svg [stroke]:not([stroke="none"]){stroke:currentColor!important;}
+body [data-jc-surface="light"]:is(button,[role="button"]):hover{background-color:#31535d!important;}
+body [data-jc-surface="light"]:disabled{opacity:.55;}
