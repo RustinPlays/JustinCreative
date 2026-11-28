@@ -13,7 +13,7 @@ collections:
     label: Website Content (GitHub)
     files:
       - name: events
-        label: Legacy Events (GitHub)
+        label: Legacy Events (backup; import into R2 first)
         file: content/events.json
         format: json
         fields:
@@ -23,7 +23,7 @@ collections:
             summary: '{{fields.title}} — {{fields.date}}'
             fields:
               - {label: Event Name, name: title, widget: string}
-              - {label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD}
+              - {label: 'Date (YYYY-MM-DD, optional; use R2 editor for DD/MM/YYYY)', name: date, widget: string, required: false, pattern: ['^$|^\d{4}-\d{2}-\d{2}$', 'Enter YYYY-MM-DD']}
               - {label: Category, name: category, widget: select, options: [Live Music, Corporate, Lighting, AV Production, Photography, Other]}
               - {label: Venue, name: venue, widget: string, required: false}
               - {label: My Role, name: role, widget: string, required: false}
@@ -45,8 +45,61 @@ collections:
           - label: Client Testimonials
             name: testimonials
             widget: list
+            summary: '{{fields.name}}'
             fields:
               - {label: Name, name: name, widget: string}
               - {label: Role / Event, name: role, widget: string, required: false}
               - {label: Testimonial, name: quote, widget: text}
               - {label: Published, name: published, widget: boolean, default: true}
+              - {label: Featured, name: featured, widget: boolean, default: false, required: false}
+              - {label: Display pages, name: pages, widget: select, multiple: true, options: [{label: Homepage, value: home}, {label: AV Production, value: av}, {label: Testimonials, value: testimonials}], default: [home, testimonials], required: false}
+              - {label: Linked event ID (use Testimonials manager to select), name: eventId, widget: string, required: false}
+      - name: settings
+        label: Website Settings
+        file: content/site-settings.json
+        format: json
+        fields:
+          - {label: Homepage title override, name: homeTitle, widget: string, required: false}
+          - {label: Homepage about paragraph override, name: homeAbout, widget: text, required: false}
+          - {label: What I make heading override, name: servicesTitle, widget: string, required: false}
+          - {label: Contact email override, name: email, widget: string, required: false}
+          - {label: Contact phone override, name: phone, widget: string, required: false}
+          - {label: Instagram URL override, name: instagram, widget: string, required: false}
+          - {label: Enable announcement, name: announcementEnabled, widget: boolean, default: false}
+          - {label: Announcement text, name: announcement, widget: string, required: false}
+          - {label: Announcement link, name: announcementUrl, widget: string, required: false}
+          - label: Tools and Downloads
+            name: tools
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Description, name: description, widget: text, required: false}
+              - {label: URL, name: url, widget: string, required: false}
+          - label: Additional featured projects
+            name: projects
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - {label: Title, name: title, widget: string}
+              - {label: Description, name: description, widget: text}
+              - {label: URL, name: url, widget: string, required: false}
+              - {label: Published, name: published, widget: boolean, default: true}
+          - label: Service description overrides
+            name: serviceDescriptions
+            widget: list
+            required: false
+            fields:
+              - {label: Page, name: page, widget: select, options: [home, av, creative, photography, videography, lighting]}
+              - {label: Exact existing service heading, name: heading, widget: string}
+              - {label: Description, name: description, widget: text}
+          - label: Page title and description overrides
+            name: seo
+            widget: list
+            required: false
+            fields:
+              - {label: Page, name: page, widget: select, options: [home, av, creative, photography, videography, lighting, events, testimonials, downloads, booking, merch]}
+              - {label: Page title, name: title, widget: string}
+              - {label: Meta description, name: description, widget: text}

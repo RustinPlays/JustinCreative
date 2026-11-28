@@ -4,10 +4,12 @@
 <title>Backstage — Justin Creative</title><link rel="icon" href="/assets/branding/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/admin/backstage-theme.css?v=1">
-<link rel="stylesheet" href="/admin/decap-dark.css?v=4">
+<link rel="stylesheet" href="/admin/decap-dark.css?v=6">
 </head><body>
-<header class="jc-bar"><a class="jc-brand" href="/admin/"><img src="/assets/branding/favicon.svg" width="32" height="32" alt=""><span><strong>JUSTIN CREATIVE</strong><small>BACKSTAGE</small></span></a><nav class="jc-actions" aria-label="Admin navigation"><a class="jc-tab active" href="/admin/#/collections/website">Edit website</a><a class="jc-tab" href="/admin/#/collections/website/entries/testimonials">Edit testimonials</a><a class="jc-tab" href="/admin/gallery.html">Manage event photos</a><a class="jc-tab" href="/events.html" target="_blank" rel="noopener">View events page ↗</a><a class="jc-tab" href="/" target="_blank" rel="noopener">View website ↗</a><button id="logout" type="button">Log out</button></nav></header>
+<header class="jc-bar"><a class="jc-brand" href="/admin/"><img src="/assets/branding/favicon.svg" width="32" height="32" alt=""><span><strong>JUSTIN CREATIVE</strong><small>BACKSTAGE</small></span></a><nav class="jc-actions" aria-label="Admin navigation"><a class="jc-tab" href="/admin/dashboard.html">Dashboard</a><a class="jc-tab active" href="/admin/#/collections/website">Website content</a><a class="jc-tab" href="/admin/testimonials.html">Testimonials</a><a class="jc-tab" href="/admin/gallery.html">Manage events &amp; photos</a><a class="jc-tab" href="/testimonials.html" target="_blank" rel="noopener">View testimonials ↗</a><a class="jc-tab" href="/events.html" target="_blank" rel="noopener">View events page ↗</a><a class="jc-tab" href="/" target="_blank" rel="noopener">View website ↗</a><button id="logout" type="button">Log out</button></nav></header>
 <script>document.getElementById('logout').addEventListener('click',async()=>{try{await fetch('/api/admin-logout',{method:'POST'});}finally{location.href='/admin/login';}});</script>
+<script>if(!location.hash)location.replace("/admin/dashboard.html");</script>
+<script>window.CMS_MANUAL_INIT=true;</script>
 <script src="https://unpkg.com/decap-cms@3.10.1/dist/decap-cms.js"></script>
 <script>
 function syncEditorRoute(){document.body.classList.toggle('jc-editing', /\/entries\/|\/new(?:\/|$)/.test(location.hash));}
@@ -18,7 +20,8 @@ CMS.registerPreviewTemplate('testimonials', function(props){
  const data=props.entry.getIn(['data','testimonials']);
  const items=data && typeof data.toJS==='function'?data.toJS():Array.isArray(data)?data:[];
  return h('section',{className:'jc-review-preview'},h('h1',null,'Client testimonials'),h('p',{className:'jc-review-count'},items.length+' testimonials'), ...items.map((item,i)=>h('article',{className:'jc-review-card',key:i},h('header',{className:'jc-review-header'},h('div',null,h('h2',null,item.name||'Unnamed testimonial'),item.role?h('p',{className:'jc-review-role'},item.role):null),h('span',{className:'jc-review-status'+(item.published===false?' is-hidden':'')},item.published===false?'Hidden':'Published')),h('blockquote',null,item.quote||'Enter a testimonial…'))));
-});}
+});
+(async()=>{try{const load=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(u);return r.json()};const config=await load('/admin/cms-config.json');try{const [legacy,remote]=await Promise.all([load('/content/events.json'),load('/api/gallery/manage')]);const keys=new Set(remote.migrated||[]);if(Array.isArray(legacy.events)&&legacy.events.length&&legacy.events.every(e=>keys.has(String(e.title||'').trim().toLowerCase())))config.collections[0].files=config.collections[0].files.filter(f=>f.name!=='events');}catch(e){console.warn('Legacy migration not verified',e)}CMS.init({config});}catch(e){console.error(e);CMS.init();}})();}
 </script>
-<script src="/admin/decap-theme.js?v=4" defer></script>
+<script src="/admin/decap-theme.js?v=6" defer></script>
 </body></html>

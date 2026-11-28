@@ -41,6 +41,8 @@
   function schedule(){if(!pending){pending=true;requestAnimationFrame(apply);}}
   const observer=new MutationObserver(schedule);
   observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','disabled','aria-disabled','aria-expanded','aria-selected','aria-hidden']});
+  document.addEventListener('focusin',schedule);
+  document.addEventListener('focusout',schedule);
   window.addEventListener('hashchange',schedule);
   window.addEventListener('load',schedule);
   schedule();

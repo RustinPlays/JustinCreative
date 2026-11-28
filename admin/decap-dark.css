@@ -54,3 +54,12 @@ body [data-jc-surface="light"]:disabled{opacity:.55;}
 }
 #nc-root :is(input,textarea,[contenteditable="true"]):focus {background:#102329!important;color:#eef8fa!important;caret-color:#50d2e5!important;border-color:#50d2e5!important;}
 #nc-root ::selection {background:#50d2e5;color:#082026;}
+/* React Select focus, control, menu and option states. */
+#nc-root :is([class*="-control"],[class*="ControlContainer"],[class*="SelectControl"],[role="combobox"]){background:#102329!important;color:#eef8fa!important;border-color:#47636a!important}
+#nc-root :is([class*="-control"],[class*="SelectControl"]):focus-within{background:#102329!important;border-color:#50d2e5!important;box-shadow:0 0 0 1px #50d2e5!important}
+body :is([class*="-menu"],[class*="-MenuList"],[role="listbox"]){background:#18282d!important;color:#eef8fa!important;border-color:#47636a!important}
+body [role="option"],body [class*="-option"]{background:#20343a!important;color:#eef8fa!important}
+body :is([role="option"],[class*="-option"]):is(:hover,[aria-selected="true"]){background:#50d2e5!important;color:#082026!important}
+#nc-root :is([class*="singleValue"],[class*="placeholder"],[class*="indicatorContainer"]){color:#eef8fa!important}
+#nc-root [class*="-control"] svg{fill:currentColor!important;color:#81d9e7!important}
+#nc-root input[type="date"]{color-scheme:dark}
