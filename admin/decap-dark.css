@@ -35,3 +35,22 @@ body [data-jc-action="close"] svg [fill]:not([fill="none"]){fill:currentColor!im
 body [data-jc-action="close"] svg [stroke]:not([stroke="none"]){stroke:currentColor!important;}
 body [data-jc-surface="light"]:is(button,[role="button"]):hover{background-color:#31535d!important;}
 body [data-jc-surface="light"]:disabled{opacity:.55;}
+
+/* V4: field captions and focus states, including Emotion pseudo-elements. */
+#nc-root label, #nc-root legend, #nc-root [class*="ControlLabel"], #nc-root [class*="FieldLabel"] {
+  background: #29454e !important; color: #e8f5f7 !important;
+  border-color: #47636a !important; text-shadow: none !important;
+}
+#nc-root :is(label,legend,[class*="ControlLabel"],[class*="FieldLabel"])::before,
+#nc-root :is(label,legend,[class*="ControlLabel"],[class*="FieldLabel"])::after {
+  background-color: #29454e !important; border-color: #29454e !important; color: #e8f5f7 !important;
+}
+#nc-root :is(label,legend,[class*="ControlLabel"],[class*="FieldLabel"]):is(:focus-within,[data-jc-focused-label]) {
+  background: #50d2e5 !important; color: #082026 !important; border-color: #50d2e5 !important;
+}
+#nc-root :is(label,legend,[class*="ControlLabel"],[class*="FieldLabel"]):is(:focus-within,[data-jc-focused-label])::before,
+#nc-root :is(label,legend,[class*="ControlLabel"],[class*="FieldLabel"]):is(:focus-within,[data-jc-focused-label])::after {
+  background-color: #50d2e5 !important; border-color: #50d2e5 !important;
+}
+#nc-root :is(input,textarea,[contenteditable="true"]):focus {background:#102329!important;color:#eef8fa!important;caret-color:#50d2e5!important;border-color:#50d2e5!important;}
+#nc-root ::selection {background:#50d2e5;color:#082026;}

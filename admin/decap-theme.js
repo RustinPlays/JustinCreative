@@ -45,3 +45,18 @@
   window.addEventListener('load',schedule);
   schedule();
 })();
+
+/* V4: keep the caption associated with a focused control highlighted. */
+(() => {
+  function sync() {
+    document.querySelectorAll('[data-jc-focused-label]').forEach(el=>el.removeAttribute('data-jc-focused-label'));
+    const el=document.activeElement;
+    if(!el || !el.closest('#nc-root') || !el.matches('input,textarea,select,[contenteditable="true"],[role="textbox"]')) return;
+    const labels=el.labels ? [...el.labels] : [];
+    const ids=(el.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean);
+    ids.forEach(id=>{const label=document.getElementById(id);if(label)labels.push(label);});
+    labels.forEach(label=>label.setAttribute('data-jc-focused-label',''));
+  }
+  document.addEventListener('focusin',sync);
+  document.addEventListener('focusout',()=>requestAnimationFrame(sync));
+})();
